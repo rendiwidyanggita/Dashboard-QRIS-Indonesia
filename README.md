@@ -11,7 +11,7 @@ Aplikasi dashboard visualisasi data berbasis web menggunakan **HTML5, CSS3, Java
 - **Program Studi:** S1 Teknik Informatika
 - **Mata Kuliah:** Visualisasi Data
 - **Repository GitHub:** [https://github.com/rendiwidyanggita/Dashboard-QRIS-Indonesia](https://github.com/rendiwidyanggita/Dashboard-QRIS-Indonesia)
-- **Link Deployment Vercel:** *(akan diperbarui segera setelah deployment selesai)*
+- **Link Deployment Vercel:** [https://dashboard-qris-indonesia.vercel.app/](https://dashboard-qris-indonesia.vercel.app/)
 
 ---
 

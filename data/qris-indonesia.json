@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "title": "Dashboard Ekosistem Pembayaran Digital QRIS Indonesia (2021-2026)",
+    "subtitle": "Perkembangan adopsi pengguna, jaringan merchant lintas provinsi, dan komposisi skala usaha berbasis data resmi Bank Indonesia serta ASPI.",
+    "period": "2021 hingga November 2026",
+    "lastUpdated": "Desember 2026",
+    "sources": [
+      {
+        "name": "Asosiasi Sistem Pembayaran Indonesia (ASPI) - Statistik QRIS",
+        "url": "https://aspi-indonesia.or.id/statistik-qris/",
+        "scope": "Data historis pengguna, merchant, volume transaksi, dan sebaran wilayah QRIS"
+      },
+      {
+        "name": "Bank Indonesia - Statistik Sistem Pembayaran dan Infrastruktur Pasar Keuangan (SPIP)",
+        "url": "https://www.bi.go.id/id/statistik/ekonomi-keuangan/spip/Default.aspx",
+        "scope": "Indikator sistem pembayaran ritel nasional dan perkembangan transaksi nontunai"
+      },
+      {
+        "name": "Bank Indonesia - Siaran Pers & Hasil Rapat Dewan Gubernur (RDG)",
+        "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/default.aspx",
+        "scope": "Pemutakhiran kinerja QRIS Semester I 2026 hingga November 2026 serta porsi UMKM"
+      }
+    ]
+  },
+  "kpis": [
+    {
+      "id": "users",
+      "label": "Total Pengguna QRIS",
+      "value": 73.27,
+      "unit": "Juta",
+      "context": "Posisi November 2026 (naik dari 59,53 juta pada akhir 2025)",
+      "accent": "primary"
+    },
+    {
+      "id": "merchants",
+      "label": "Total Merchant QRIS",
+      "value": 53.47,
+      "unit": "Juta",
+      "context": "Posisi November 2026 (naik dari 42,75 juta pada akhir 2025)",
+      "accent": "secondary"
+    },
+    {
+      "id": "volume",
+      "label": "Volume Transaksi (Sem I 2026)",
+      "value": 12.55,
+      "unit": "Miliar",
+      "context": "Tumbuh +100,12% YoY (setahun penuh 2025: 15,51 miliar transaksi)",
+      "accent": "primary"
+    },
+    {
+      "id": "umkm",
+      "label": "Porsi Merchant UMKM",
+      "value": 96.68,
+      "unit": "%",
+      "context": "Data Semester I 2026 dari total 44,86 juta merchant terdaftar",
+      "accent": "highlight"
+    }
+  ],
+  "yearlyTrend": {
+    "title": "Tren Pertumbuhan Pengguna dan Merchant QRIS Nasional (2021-2026)",
+    "insight": "Dalam lima tahun terakhir, basis pengguna QRIS tumbuh lebih dari enam kali lipat dari 12,0 juta menjadi 73,27 juta, diikuti ekspansi jaringan merchant hingga 53,47 juta.",
+    "unit": "Juta",
+    "sourceNote": "Sumber: Bank Indonesia & ASPI (data akhir tahun 2021-2025 dan posisi November 2026).",
+    "items": [
+      {
+        "year": "2021",
+        "usersMillion": 12.0,
+        "merchantsMillion": 12.3,
+        "volumeBillion": 0.37
+      },
+      {
+        "year": "2022",
+        "usersMillion": 29.0,
+        "merchantsMillion": 19.5,
+        "volumeBillion": 1.0
+      },
+      {
+        "year": "2023",
+        "usersMillion": 46.0,
+        "merchantsMillion": 30.0,
+        "volumeBillion": 2.14
+      },
+      {
+        "year": "2024",
+        "usersMillion": 55.0,
+        "merchantsMillion": 36.0,
+        "volumeBillion": 6.24
+      },
+      {
+        "year": "2025",
+        "usersMillion": 59.53,
+        "merchantsMillion": 42.75,
+        "volumeBillion": 15.51
+      },
+      {
+        "year": "2026 (Nov)",
+        "usersMillion": 73.27,
+        "merchantsMillion": 53.47,
+        "volumeBillion": 12.55,
+        "volumeNote": "Semester I 2026"
+      }
+    ]
+  },
+  "topProvinces": {
+    "title": "10 Provinsi dengan Jumlah Merchant QRIS Terbanyak",
+    "insight": "Lima provinsi utama di Pulau Jawa (Jawa Barat hingga Banten) menyumbang sekitar 64% total merchant nasional, sementara Sumatra Utara, Sulawesi Selatan, dan Bali memimpin adopsi di luar Jawa.",
+    "unit": "Juta Merchant",
+    "sourceNote": "Sumber: Rekapitulasi ASPI & Bank Indonesia (basis data akhir 2025, total nasional 42,75 juta merchant).",
+    "items": [
+      { "province": "Jawa Barat", "merchantsMillion": 9.38, "region": "Pulau Jawa" },
+      { "province": "DKI Jakarta", "merchantsMillion": 5.6, "region": "Pulau Jawa" },
+      { "province": "Jawa Timur", "merchantsMillion": 5.23, "region": "Pulau Jawa" },
+      { "province": "Jawa Tengah", "merchantsMillion": 4.5, "region": "Pulau Jawa" },
+      { "province": "Banten", "merchantsMillion": 2.62, "region": "Pulau Jawa" },
+      { "province": "Sumatra Utara", "merchantsMillion": 1.45, "region": "Luar Jawa" },
+      { "province": "Sulawesi Selatan", "merchantsMillion": 1.17, "region": "Luar Jawa" },
+      { "province": "Sumatra Selatan", "merchantsMillion": 0.98, "region": "Luar Jawa" },
+      { "province": "Bali", "merchantsMillion": 0.96, "region": "Luar Jawa" },
+      { "province": "DI Yogyakarta", "merchantsMillion": 0.91, "region": "Pulau Jawa" }
+    ]
+  },
+  "merchantComposition": {
+    "title": "Komposisi Merchant QRIS Menurut Skala Usaha",
+    "insight": "Ekosistem QRIS menjadi pendorong inklusi keuangan nasional karena 96,68% merchant berasal dari segmen Usaha Mikro, Kecil, dan Menengah (UMKM).",
+    "totalBasisMillion": 44.86,
+    "periodLabel": "Semester I 2026",
+    "sourceNote": "Sumber: Laporan Bank Indonesia Semester I 2026 (total basis 44,86 juta merchant).",
+    "items": [
+      {
+        "category": "UMKM (Usaha Mikro, Kecil, dan Menengah)",
+        "shortLabel": "UMKM",
+        "percentage": 96.68,
+        "estimatedMillion": 43.37,
+        "description": "Mencakup pedagang kaki lima, warung tradisional, usaha rumahan, serta pelaku usaha kecil dan menengah."
+      },
+      {
+        "category": "Usaha Besar, Institusi, dan Layanan Khusus",
+        "shortLabel": "Usaha Besar & Lainnya",
+        "percentage": 3.32,
+        "estimatedMillion": 1.49,
+        "description": "Mencakup jaringan ritel modern, korporasi besar, SPBU, BLU/PSO, pendidikan, serta donasi sosial."
+      }
+    ]
+  }
+}

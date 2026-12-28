@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard visualisasi data perkembangan ekosistem pembayaran digital QRIS di Indonesia (2021-2026) berdasarkan data Bank Indonesia dan ASPI.">
+  <title>Dashboard Ekosistem QRIS Indonesia (2021-2026)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f3d6e'/%3E%3Crect x='6' y='17' width='5' height='9' rx='1' fill='%23ffffff'/%3E%3Crect x='13.5' y='12' width='5' height='14' rx='1' fill='%23ffffff'/%3E%3Crect x='21' y='7' width='5' height='19' rx='1' fill='%23b81d2b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <div class="accent-rule" aria-hidden="true"></div>
+        <p class="header-meta">Laporan Visualisasi Data Nasional | Bank Indonesia &amp; ASPI (2021-2026)</p>
+        <h1 id="dashboard-title">Ekosistem Pembayaran Digital QRIS Indonesia</h1>
+        <p class="header-subtitle" id="dashboard-subtitle">
+          Perkembangan adopsi pengguna, jaringan merchant lintas provinsi, dan komposisi skala usaha berbasis data resmi Bank Indonesia serta ASPI.
+        </p>
+      </div>
+
+      <nav class="header-nav" aria-label="Navigasi bagian dashboard">
+        <a href="#ringkasan">Ringkasan</a>
+        <a href="#tren">Tren 2021-2026</a>
+        <a href="#sebaran">Sebaran Provinsi</a>
+        <a href="#komposisi">Komposisi Usaha</a>
+        <a href="#sumber">Sumber Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <section id="status-panel" class="status-panel" aria-live="polite">
+      <div id="loading-state" class="state-box">
+        <span class="loader-spinner" aria-hidden="true"></span>
+        <div>
+          <p class="state-title">Memuat dataset QRIS Indonesia</p>
+          <p class="state-desc">Mengambil data terstruktur dari <code>data/qris-indonesia.json</code> untuk merender metrik dan visualisasi.</p>
+        </div>
+      </div>
+
+      <div id="error-state" class="state-box state-error" hidden>
+        <div>
+          <p class="state-title">Gagal memuat dataset dashboard</p>
+          <p id="error-message" class="state-desc">
+            Pastikan halaman dijalankan melalui server web (bukan dibuka langsung lewat protokol file lokal) dan file <code>data/qris-indonesia.json</code> tersedia.
+          </p>
+        </div>
+        <button type="button" id="retry-button" class="btn-retry">Muat Ulang Data</button>
+      </div>
+
+      <div id="empty-state" class="state-box state-empty" hidden>
+        <div>
+          <p class="state-title">Dataset kosong</p>
+          <p class="state-desc">File JSON terbaca, namun tidak ditemukan data indikator untuk ditampilkan pada grafik.</p>
+        </div>
+        <button type="button" id="empty-retry-button" class="btn-retry">Periksa Ulang</button>
+      </div>
+    </section>
+
+    <div id="dashboard-content" hidden>
+      <section id="ringkasan" class="section-block" aria-labelledby="heading-ringkasan">
+        <div class="section-header">
+          <h2 id="heading-ringkasan">Indikator Utama QRIS Nasional</h2>
+          <p class="section-note" id="kpi-period">Cakupan data: 2021 hingga November 2026</p>
+        </div>
+        <div id="kpi-grid" class="kpi-grid" aria-label="Ringkasan angka utama QRIS Indonesia"></div>
+      </section>
+
+      <section id="tren" class="section-block" aria-labelledby="trend-title">
+        <article class="chart-card chart-card-featured">
+          <div class="chart-card-head">
+            <div>
+              <p class="chart-type-label">Line Chart | Tren Waktu</p>
+              <h2 id="trend-title">Tren Pertumbuhan Pengguna dan Merchant QRIS Nasional (2021-2026)</h2>
+              <p id="trend-insight" class="chart-insight"></p>
+            </div>
+            <div class="legend-inline" aria-label="Keterangan seri grafik garis">
+              <span class="legend-item"><span class="swatch swatch-navy" aria-hidden="true"></span>Pengguna (Juta)</span>
+              <span class="legend-item"><span class="swatch swatch-teal" aria-hidden="true"></span>Merchant (Juta)</span>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-line">
+            <canvas id="trendChart" role="img" aria-label="Grafik garis pertumbuhan jumlah pengguna dan merchant QRIS Indonesia dari tahun 2021 hingga November 2026"></canvas>
+          </div>
+          <p id="trend-source" class="chart-footnote"></p>
+        </article>
+      </section>
+
+      <section class="section-block chart-split-grid" aria-label="Perbandingan wilayah dan komposisi skala usaha">
+        <article id="sebaran" class="chart-card" aria-labelledby="province-title">
+          <div class="chart-card-head">
+            <div>
+              <p class="chart-type-label">Bar Chart | Perbandingan Kategori</p>
+              <h2 id="province-title">10 Provinsi dengan Jumlah Merchant QRIS Terbanyak</h2>
+              <p id="province-insight" class="chart-insight"></p>
+            </div>
+          </div>
+          <div class="legend-inline legend-inline-compact" aria-label="Keterangan warna wilayah">
+            <span class="legend-item"><span class="swatch swatch-navy" aria-hidden="true"></span>Pulau Jawa</span>
+            <span class="legend-item"><span class="swatch swatch-teal" aria-hidden="true"></span>Luar Jawa</span>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-bar">
+            <canvas id="provinceChart" role="img" aria-label="Grafik batang horizontal 10 provinsi dengan jumlah merchant QRIS terbanyak di Indonesia"></canvas>
+          </div>
+          <p id="province-source" class="chart-footnote"></p>
+        </article>
+
+        <article id="komposisi" class="chart-card" aria-labelledby="composition-title">
+          <div class="chart-card-head">
+            <div>
+              <p class="chart-type-label">Pie Chart | Proporsi Data</p>
+              <h2 id="composition-title">Komposisi Merchant QRIS Menurut Skala Usaha</h2>
+              <p id="composition-insight" class="chart-insight"></p>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap chart-canvas-pie">
+            <canvas id="compositionChart" role="img" aria-label="Grafik lingkaran proporsi merchant QRIS berdasarkan skala usaha UMKM dan Usaha Besar"></canvas>
+          </div>
+          <dl id="composition-breakdown" class="breakdown-list"></dl>
+          <p id="composition-source" class="chart-footnote"></p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer id="sumber" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h2>Sumber Dataset &amp; Metodologi</h2>
+        <p class="footer-lead">
+          Seluruh angka pada dashboard ini bersumber dari publikasi terbuka resmi Bank Indonesia dan ASPI, lalu disusun dalam format JSON agar transparan dan mudah diverifikasi.
+        </p>
+        <ul id="source-list" class="source-list"></ul>
+        <p class="dataset-file-link">
+          Berkas dataset terstruktur:
+          <a href="./data/qris-indonesia.json" target="_blank" rel="noopener noreferrer">data/qris-indonesia.json</a>
+        </p>
+      </div>
+
+      <div class="footer-col footer-author">
+        <h2>Identitas Proyek Tugas</h2>
+        <dl class="author-meta">
+          <div>
+            <dt>Mahasiswa</dt>
+            <dd>Rendi Widya Anggita</dd>
+          </div>
+          <div>
+            <dt>NIM</dt>
+            <dd>2311102278</dd>
+          </div>
+          <div>
+            <dt>Program Studi</dt>
+            <dd>S1 Teknik Informatika</dd>
+          </div>
+          <div>
+            <dt>Mata Kuliah</dt>
+            <dd>Visualisasi Data</dd>
+          </div>
+          <div>
+            <dt>Repository</dt>
+            <dd>
+              <a href="https://github.com/rendiwidyanggita/Dashboard-QRIS-Indonesia" target="_blank" rel="noopener noreferrer">
+                github.com/rendiwidyanggita/Dashboard-QRIS-Indonesia
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
